@@ -1,10 +1,13 @@
 import React from 'react';
 import { useTranslation } from '../i18n/useTranslation';
+import { LANGUAGES, type Language } from '../utils/storage';
+
+const LANGUAGE_NAMES: Record<Language, string> = { fr: 'FR', en: 'EN', pt: 'PT', es: 'ES' };
 import { useMediaStore } from '../store/useMediaStore';
 import { useInstallPlatform } from '../utils/installPrompt';
 
 export const Header: React.FC = () => {
-  const { language, toggleLanguage, t } = useTranslation();
+  const { language, changeLanguage, t } = useTranslation();
   const platform = useInstallPlatform();
   const setInstallSheetOpen = useMediaStore((s) => s.setInstallSheetOpen);
 
@@ -46,15 +49,23 @@ export const Header: React.FC = () => {
             {t('installButton')}
           </button>
         )}
-        <button
-          type="button"
-          onClick={toggleLanguage}
-          aria-label={t('switchLanguage')}
-          lang={language === 'fr' ? 'en' : 'fr'}
-          className="min-w-11 min-h-11 px-2.5 text-xs font-semibold rounded-full border border-[var(--wm-border)] hover:bg-[var(--wm-paper)] text-[var(--wm-ink)] transition-colors"
-        >
-          {language === 'fr' ? 'EN' : 'FR'}
-        </button>
+        <label className="relative inline-flex">
+          <span className="sr-only">{t('switchLanguage')}</span>
+          <select
+            value={language}
+            onChange={(e) => changeLanguage(e.target.value as Language)}
+            className="appearance-none min-w-11 min-h-11 pl-3 pr-7 text-xs font-semibold uppercase rounded-full border border-[var(--wm-border)] bg-[var(--wm-surface)] text-[var(--wm-ink)] cursor-pointer"
+          >
+            {LANGUAGES.map((l) => (
+              <option key={l} value={l} lang={l}>
+                {LANGUAGE_NAMES[l]}
+              </option>
+            ))}
+          </select>
+          <svg aria-hidden="true" className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-[var(--wm-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+          </svg>
+        </label>
         </div>
       </div>
     </header>

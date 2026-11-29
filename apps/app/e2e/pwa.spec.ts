@@ -52,11 +52,15 @@ test.describe('WhatMedia PWA App Flow & Privacy', () => {
   test('switches language between FR and EN', async ({ page }) => {
     await page.goto('/app/');
 
-    await page.getByRole('button', { name: 'Switch to English' }).click();
+    await page.getByRole('combobox', { name: 'Langue' }).selectOption('en');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/Prepare your status/i);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
-    await page.getByRole('button', { name: 'Passer en français' }).click();
+    await page.getByRole('combobox', { name: 'Language' }).selectOption('pt');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/Prepare seu status/i);
+    await page.getByRole('combobox', { name: 'Idioma' }).selectOption('es');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/Prepara tu estado/i);
+    await page.getByRole('combobox', { name: 'Idioma' }).selectOption('fr');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/Prépare ton statut/i);
   });
 

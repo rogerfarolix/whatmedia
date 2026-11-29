@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { translations } from '../src/i18n/translations';
+import { pt } from '../src/i18n/pt';
+import { es } from '../src/i18n/es';
 import { translate } from '../src/i18n/useTranslation';
 
 describe('translations', () => {
@@ -18,10 +20,13 @@ describe('translations', () => {
     }
   });
 
-  it('uses the same placeholders in FR and EN', () => {
+  it('uses the same placeholders in every language', () => {
     const vars = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
     for (const k of Object.keys(translations.fr) as (keyof typeof translations.fr)[]) {
-      expect(vars(translations.en[k]), k).toEqual(vars(translations.fr[k]));
+      for (const [name, dict] of Object.entries({ en: translations.en, pt, es })) {
+        expect(vars(dict[k]), `${name}.${k}`).toEqual(vars(translations.fr[k]));
+        expect(dict[k], `${name}.${k}`).not.toBe('');
+      }
     }
   });
 

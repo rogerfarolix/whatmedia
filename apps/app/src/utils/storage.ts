@@ -1,7 +1,8 @@
 import type { PresetId } from '@whatmedia/config';
 import { presets } from '@whatmedia/config';
 
-export type Language = 'fr' | 'en';
+export type Language = 'fr' | 'en' | 'pt' | 'es';
+export const LANGUAGES: Language[] = ['fr', 'en', 'pt', 'es'];
 
 export const STORAGE_KEYS = {
   LANGUAGE: 'whatmedia:lang',
@@ -11,7 +12,7 @@ export const STORAGE_KEYS = {
 export function getStoredLanguage(): Language {
   try {
     const stored = localStorage.getItem(STORAGE_KEYS.LANGUAGE);
-    if (stored === 'fr' || stored === 'en') return stored;
+    if (stored && (LANGUAGES as string[]).includes(stored)) return stored as Language;
   } catch {
     // Storage blocked (private mode): fall through to the browser language
   }
@@ -27,6 +28,8 @@ export function detectBrowserLanguage(): Language {
       const code = l?.toLowerCase() ?? '';
       if (code.startsWith('fr')) return 'fr';
       if (code.startsWith('en')) return 'en';
+      if (code.startsWith('pt')) return 'pt';
+      if (code.startsWith('es')) return 'es';
     }
     return 'fr';
   } catch {

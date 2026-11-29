@@ -3,11 +3,15 @@
     "id": "status-hd",
     "label": {
       "fr": "Statut HD",
-      "en": "Status HD"
+      "en": "Status HD",
+      "pt": "Status HD",
+      "es": "Estado HD"
     },
     "description": {
       "fr": "Résolution et netteté maximales pour les statuts",
-      "en": "Maximum resolution and sharpness for statuses"
+      "en": "Maximum resolution and sharpness for statuses",
+      "pt": "Resolução e nitidez máximas para status",
+      "es": "Resolución y nitidez máximas para estados"
     },
     "kind": "video",
     "default": true,
@@ -39,11 +43,15 @@
     "id": "status-light",
     "label": {
       "fr": "Statut léger",
-      "en": "Status Light"
+      "en": "Status Light",
+      "pt": "Status leve",
+      "es": "Estado ligero"
     },
     "description": {
       "fr": "Fichier plus petit, réseau lent",
-      "en": "Smaller file, slow network"
+      "en": "Smaller file, slow network",
+      "pt": "Arquivo menor, internet lenta",
+      "es": "Archivo más pequeño, conexión lenta"
     },
     "kind": "video",
     "default": false,
@@ -75,11 +83,15 @@
     "id": "chat-hd",
     "label": {
       "fr": "Discussion HD",
-      "en": "Chat HD"
+      "en": "Chat HD",
+      "pt": "Conversa HD",
+      "es": "Chat HD"
     },
     "description": {
       "fr": "Qualité maximale pour les messages privés",
-      "en": "Maximum quality for private messages"
+      "en": "Maximum quality for private messages",
+      "pt": "Qualidade máxima para mensagens privadas",
+      "es": "Calidad máxima para mensajes privados"
     },
     "kind": "video",
     "default": false,
@@ -111,11 +123,15 @@
     "id": "chat-compact",
     "label": {
       "fr": "Discussion compacte",
-      "en": "Chat Compact"
+      "en": "Chat Compact",
+      "pt": "Conversa compacta",
+      "es": "Chat compacto"
     },
     "description": {
       "fr": "Ultra-léger pour envoi rapide en 3G/4G",
-      "en": "Ultra-light for fast sending on mobile data"
+      "en": "Ultra-light for fast sending on mobile data",
+      "pt": "Ultraleve para enviar rápido no 3G/4G",
+      "es": "Ultraligero para enviar rápido con 3G/4G"
     },
     "kind": "video",
     "default": false,
@@ -147,11 +163,15 @@
     "id": "status-photo",
     "label": {
       "fr": "Photo statut",
-      "en": "Status Photo"
+      "en": "Status Photo",
+      "pt": "Foto para status",
+      "es": "Foto para estado"
     },
     "description": {
       "fr": "Photo optimisée pour les statuts",
-      "en": "Optimized photo for statuses"
+      "en": "Optimized photo for statuses",
+      "pt": "Foto otimizada para status",
+      "es": "Foto optimizada para estados"
     },
     "kind": "image",
     "default": false,

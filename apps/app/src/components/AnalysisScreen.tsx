@@ -2,7 +2,7 @@ import React from 'react';
 import type { PresetId } from '@whatmedia/config';
 import { whatsappLimits } from '@whatmedia/config';
 import type { MediaInfo, Plan, PlanNote } from '@whatmedia/core';
-import { useTranslation, type TranslationKey } from '../i18n/useTranslation';
+import { useTranslation, LOCALES, type TranslationKey } from '../i18n/useTranslation';
 import { formatBytes, formatDuration, LARGE_FILE_BYTES } from '../utils/format';
 import { PresetSelector } from './PresetSelector';
 import { MediaEditor, type EditState } from './MediaEditor';
@@ -98,7 +98,7 @@ export const AnalysisScreen: React.FC<Props> = ({
           w: plan.video.width,
           h: plan.video.height,
           fps: plan.video.fps,
-          mbps: (plan.video.bitrate / 1e6).toLocaleString(language === 'fr' ? 'fr-FR' : 'en-US', {
+          mbps: (plan.video.bitrate / 1e6).toLocaleString(LOCALES[language], {
             maximumFractionDigits: 1,
           }),
         })

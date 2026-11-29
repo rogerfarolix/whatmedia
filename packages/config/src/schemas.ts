@@ -51,6 +51,8 @@ const imageConfigSchema = z.object({
 const i18nString = z.object({
   fr: z.string(),
   en: z.string(),
+  pt: z.string().optional(),
+  es: z.string().optional(),
 });
 
 const videoPresetSchema = z.object({

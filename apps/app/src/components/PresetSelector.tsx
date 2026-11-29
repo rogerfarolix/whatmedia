@@ -33,8 +33,8 @@ export const PresetSelector: React.FC<Props> = ({ selectedPresetId, onSelectPres
           const preset = presets[key];
           if (!preset) return null;
           const isSelected = selectedPresetId === key;
-          const label = preset.label[language] ?? preset.label.fr;
-          const description = preset.description[language] ?? preset.description.fr;
+          const label = preset.label[language] ?? preset.label.en;
+          const description = preset.description[language] ?? preset.description.en;
 
           return (
             <label

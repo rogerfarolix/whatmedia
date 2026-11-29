@@ -5,7 +5,7 @@ import type { MediaInfo, Plan, OutputFile, Progress } from '@whatmedia/core';
 import type { EditState } from '../components/MediaEditor';
 
 export const DEFAULT_EDIT: EditState = { trimStart: 0, cropX: 0.5 };
-import { getStoredLanguage, getStoredPreset, setStoredPreset } from '../utils/storage';
+import { getStoredLanguage, getStoredPreset, setStoredPreset, type Language } from '../utils/storage';
 
 export type AppScreen = 'home' | 'analysis' | 'batch' | 'processing' | 'results' | 'batchResults';
 export type ProcessingLane = 'local' | 'server';
@@ -41,7 +41,7 @@ interface MediaState {
   progress: Progress | null;
   outputFiles: OutputFile[];
   isAnalyzing: boolean;
-  language: 'fr' | 'en';
+  language: Language;
   batch: BatchItem[];
   installSheetOpen: boolean;
 
@@ -59,7 +59,7 @@ interface MediaState {
   setProgress: (p: Progress | null) => void;
   setOutputFiles: (files: OutputFile[]) => void;
   setIsAnalyzing: (analyzing: boolean) => void;
-  setLanguage: (lang: 'fr' | 'en') => void;
+  setLanguage: (lang: Language) => void;
   setBatch: (items: BatchItem[]) => void;
   updateBatchItem: (id: string, patch: Partial<BatchItem>) => void;
   setInstallSheetOpen: (open: boolean) => void;

@@ -1,5 +1,8 @@
-export function formatBytes(bytes: number, langOrDecimals: 'fr' | 'en' | number = 'fr', decimals = 1): string {
-  const lang: 'fr' | 'en' = typeof langOrDecimals === 'string' ? langOrDecimals : 'fr';
+type Lang = 'fr' | 'en' | 'pt' | 'es';
+const NUM_LOCALE: Record<Lang, string> = { fr: 'fr-FR', en: 'en-US', pt: 'pt-BR', es: 'es-ES' };
+
+export function formatBytes(bytes: number, langOrDecimals: Lang | number = 'fr', decimals = 1): string {
+  const lang: Lang = typeof langOrDecimals === 'string' ? langOrDecimals : 'fr';
   const precision = typeof langOrDecimals === 'number' ? langOrDecimals : decimals;
 
   const sizes = lang === 'fr' ? ['o', 'Ko', 'Mo', 'Go'] : ['B', 'KB', 'MB', 'GB'];
@@ -11,7 +14,7 @@ export function formatBytes(bytes: number, langOrDecimals: 'fr' | 'en' | number 
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   const idx = Math.min(i, sizes.length - 1);
   const val = parseFloat((bytes / Math.pow(k, idx)).toFixed(dm));
-  const num = val.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', { maximumFractionDigits: dm });
+  const num = val.toLocaleString(NUM_LOCALE[lang], { maximumFractionDigits: dm });
 
   return `${num} ${sizes[idx]}`;
 }
@@ -71,10 +74,10 @@ export const MAX_LOCAL_BYTES = 2 * 1000 * 1000 * 1000;
 export const LARGE_FILE_BYTES = 500 * 1000 * 1000;
 
 /** "1 min 05 s" / "45 s" style remaining-time label */
-export function formatEta(ms: number, lang: 'fr' | 'en'): string {
+export function formatEta(ms: number, _lang: Lang): string {
   const total = Math.max(1, Math.round(ms / 1000));
   const m = Math.floor(total / 60);
   const s = total % 60;
   if (m === 0) return `${s} s`;
-  return lang === 'fr' ? `${m} min ${String(s).padStart(2, '0')} s` : `${m} min ${String(s).padStart(2, '0')} s`;
+  return `${m} min ${String(s).padStart(2, '0')} s`;
 }

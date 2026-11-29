@@ -142,7 +142,7 @@ export const fr = {
   installDone: 'WhatMedia est déjà installée sur cet appareil.',
   installButton: 'Installer',
 
-  switchLanguage: 'Switch to English',
+  switchLanguage: 'Langue',
   skipToContent: 'Aller au contenu',
   footerNav: 'Liens du pied de page',
   footerSite: 'Site',
@@ -298,7 +298,7 @@ export const en: Translations = {
   installDone: 'WhatMedia is already installed on this device.',
   installButton: 'Install',
 
-  switchLanguage: 'Passer en français',
+  switchLanguage: 'Language',
   skipToContent: 'Skip to content',
   footerNav: 'Footer links',
   footerSite: 'Website',
