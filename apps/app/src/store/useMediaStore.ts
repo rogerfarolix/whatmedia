@@ -2,6 +2,9 @@ import { create } from 'zustand';
 import type { PresetId } from '@whatmedia/config';
 import { presets } from '@whatmedia/config';
 import type { MediaInfo, Plan, OutputFile, Progress } from '@whatmedia/core';
+import type { EditState } from '../components/MediaEditor';
+
+export const DEFAULT_EDIT: EditState = { trimStart: 0, cropX: 0.5 };
 import { getStoredLanguage, getStoredPreset, setStoredPreset } from '../utils/storage';
 
 export type AppScreen = 'home' | 'analysis' | 'batch' | 'processing' | 'results' | 'batchResults';
@@ -33,6 +36,7 @@ interface MediaState {
   /** Status segment length chosen by the user (undefined = config default) */
   segmentSec: number | undefined;
   crop916: boolean;
+  edit: EditState;
   lane: ProcessingLane;
   progress: Progress | null;
   outputFiles: OutputFile[];
@@ -50,6 +54,7 @@ interface MediaState {
   setCurrentPresetId: (presetId: PresetId) => void;
   setSegmentSec: (s: number | undefined) => void;
   setCrop916: (v: boolean) => void;
+  setEdit: (e: EditState) => void;
   setLane: (lane: ProcessingLane) => void;
   setProgress: (p: Progress | null) => void;
   setOutputFiles: (files: OutputFile[]) => void;
@@ -74,6 +79,7 @@ export const useMediaStore = create<MediaState>((set) => ({
   lastVideoPresetId: initialPreset,
   segmentSec: undefined,
   crop916: false,
+  edit: DEFAULT_EDIT,
   lane: 'local',
   progress: null,
   outputFiles: [],
@@ -98,6 +104,7 @@ export const useMediaStore = create<MediaState>((set) => ({
   },
   setSegmentSec: (segmentSec) => set({ segmentSec }),
   setCrop916: (crop916) => set({ crop916 }),
+  setEdit: (edit) => set({ edit }),
   setLane: (lane) => set({ lane }),
   setProgress: (progress) => set({ progress }),
   setOutputFiles: (outputFiles) => set({ outputFiles }),
@@ -119,6 +126,7 @@ export const useMediaStore = create<MediaState>((set) => ({
       outputFiles: [],
       isAnalyzing: false,
       crop916: false,
+      edit: DEFAULT_EDIT,
       batch: [],
     }),
 }));

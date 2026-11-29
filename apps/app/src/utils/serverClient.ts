@@ -8,6 +8,9 @@ export interface ServerProcessOptions {
   preset?: string;
   segmentSec?: number;
   crop916?: boolean;
+  trimStart?: number;
+  trimEnd?: number;
+  cropX?: number;
   signal?: AbortSignal;
   onProgress?: (p: Progress) => void;
 }
@@ -108,6 +111,9 @@ export async function runServerJob(file: File, options?: ServerProcessOptions): 
   form.append('preset', preset);
   if (options?.segmentSec) form.append('segmentSec', String(options.segmentSec));
   if (options?.crop916) form.append('crop916', 'true');
+  if (options?.trimStart) form.append('trimStart', String(options.trimStart));
+  if (options?.trimEnd !== undefined) form.append('trimEnd', String(options.trimEnd));
+  if (options?.cropX !== undefined) form.append('cropX', String(options.cropX));
   // The file goes last so the server can read the fields before streaming the upload.
   form.append('file', file);
 

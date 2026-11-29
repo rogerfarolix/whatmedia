@@ -24,6 +24,13 @@ export default defineConfig({
         lang: 'fr',
         id: '/app/',
         categories: ['photo', 'utilities', 'productivity'],
+        // Android: Gallery → Share → WhatMedia (handled in public/share-target.js)
+        share_target: {
+          action: '/app/share-target',
+          method: 'POST',
+          enctype: 'multipart/form-data',
+          params: { files: [{ name: 'media', accept: ['video/*', 'image/*'] }] },
+        },
         screenshots: [
           { src: '/shots/fr-analysis.webp', sizes: '780x1688', type: 'image/webp', form_factor: 'narrow', label: 'Analyse et découpage' },
           { src: '/shots/fr-processing.webp', sizes: '780x1688', type: 'image/webp', form_factor: 'narrow', label: 'Optimisation sur le téléphone' },
@@ -56,6 +63,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // Runs before Workbox's own handlers, so the share POST is answered first.
+        importScripts: ['share-target.js'],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,

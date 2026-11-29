@@ -5,6 +5,7 @@ import type { MediaInfo, Plan, PlanNote } from '@whatmedia/core';
 import { useTranslation, type TranslationKey } from '../i18n/useTranslation';
 import { formatBytes, formatDuration, LARGE_FILE_BYTES } from '../utils/format';
 import { PresetSelector } from './PresetSelector';
+import { MediaEditor, type EditState } from './MediaEditor';
 
 interface Props {
   file: File;
@@ -16,6 +17,8 @@ interface Props {
   segmentSec: number;
   onSelectSegmentSec: (s: number) => void;
   crop916?: boolean;
+  edit: EditState;
+  onEdit: (e: EditState) => void;
   onToggleCrop916?: (val: boolean) => void;
   queueIndex?: number;
   queueTotal?: number;
@@ -51,6 +54,8 @@ export const AnalysisScreen: React.FC<Props> = ({
   segmentSec,
   onSelectSegmentSec,
   crop916 = false,
+  edit,
+  onEdit,
   onToggleCrop916,
   queueIndex,
   queueTotal,
@@ -142,6 +147,17 @@ export const AnalysisScreen: React.FC<Props> = ({
         </dl>
       )}
 
+      {info && info.kind === 'video' && (info.durationSec ?? 0) > 0 && (
+        <MediaEditor
+          file={file}
+          info={info}
+          edit={edit}
+          onChange={onEdit}
+          crop916={crop916}
+          onToggleCrop916={(v) => onToggleCrop916?.(v)}
+        />
+      )}
+
       {info && info.sizeBytes > LARGE_FILE_BYTES && (
         <p className="text-xs text-[var(--wm-muted)]">
           {t('largeFileWarning', { size: formatBytes(info.sizeBytes, language) })}
@@ -198,21 +214,6 @@ export const AnalysisScreen: React.FC<Props> = ({
           </div>
           <p className="text-[11px] text-[var(--wm-muted)] m-0">{t('segmentHint')}</p>
         </fieldset>
-      )}
-
-      {info && info.kind === 'video' && info.width > info.height && (
-        <label className="flex items-start gap-3 p-3 min-h-11 rounded-lg bg-[var(--wm-paper)] border border-[var(--wm-border)] cursor-pointer hover:border-[var(--wm-signal)] transition-colors">
-          <input
-            type="checkbox"
-            checked={crop916}
-            onChange={(e) => onToggleCrop916?.(e.target.checked)}
-            className="mt-0.5 accent-[var(--wm-signal)] w-5 h-5 shrink-0 cursor-pointer"
-          />
-          <span className="flex flex-col text-xs">
-            <span className="font-semibold text-[var(--wm-ink)]">{t('cropVerticalLabel')}</span>
-            <span className="text-[11px] text-[var(--wm-muted)]">{t('cropVerticalHint')}</span>
-          </span>
-        </label>
       )}
 
       <div className="flex gap-3 pt-2">

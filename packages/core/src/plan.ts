@@ -166,7 +166,7 @@ export function plan(
   const requestedBps = overrides?.targetBps ?? vidPreset.video.targetBps;
   let targetVideoBps = Math.min(requestedBps, maxVideoBps);
 
-  if (isStatus && segmentSec !== undefined && segmentSec > 30 && maxVideoBps < vidPreset.video.targetBps) {
+  if (isStatus && segmentSec !== undefined && segmentSec > 30 && duration > 30 && maxVideoBps < vidPreset.video.targetBps) {
     notes.push('shorter-segments-sharper');
   }
 

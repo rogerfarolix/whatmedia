@@ -53,6 +53,13 @@
 		}
 	}
 
+	# Share target before the service worker is installed: just open the app.
+	@sharepost {
+		method POST
+		path /app/share-target
+	}
+	redir @sharepost /app/ 303
+
 	handle /app/* {
 		# Real files (with an extension) must 404 when missing instead of returning the app shell.
 		@asset path_regexp \.[A-Za-z0-9]+$

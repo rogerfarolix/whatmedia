@@ -12,13 +12,15 @@ import { ErrorBanner } from './components/ErrorBanner';
 import { BatchScreen } from './components/BatchScreen';
 import { BatchResultsScreen } from './components/BatchResultsScreen';
 import { Footer } from './components/Footer';
-import { useMediaStore, type BatchItem, type ProcessingLane } from './store/useMediaStore';
+import { useMediaStore, DEFAULT_EDIT, type BatchItem, type ProcessingLane } from './store/useMediaStore';
+import type { EditState } from './components/MediaEditor';
 import type { PresetId } from '@whatmedia/config';
 import { presets, whatsappLimits } from '@whatmedia/config';
 import type { Capabilities, MediaError, MediaInfo, OutputFile } from '@whatmedia/core';
 import { loadEngine } from './utils/loadEngine';
 import { runPipeline } from './utils/workerRunner';
 import { kindOf, reportUsage } from './utils/usageStats';
+import { hasSharedFiles, takeSharedFiles } from './utils/sharedFiles';
 import { runServerJob, checkServerAvailable, ServerError } from './utils/serverClient';
 import { normalizeMediaFile, MAX_LOCAL_BYTES, formatBytes } from './utils/format';
 import { useTranslation, type TranslationKey } from './i18n/useTranslation';
@@ -134,6 +136,12 @@ export const App: React.FC = () => {
 
   React.useEffect(() => {
     void checkServerAvailable().then(setServerAvailable);
+    // Opened from Android's share sheet: import the shared photos and videos.
+    if (hasSharedFiles()) {
+      void takeSharedFiles().then((files) => {
+        if (files.length > 0) void handleFilesSelected(files);
+      });
+    }
     // Warm the engine chunk once the UI is idle, so the first analysis starts instantly.
     const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
     if (idle) idle(() => void loadEngine());
@@ -159,7 +167,7 @@ export const App: React.FC = () => {
   const replan = async (
     info: MediaInfo | null,
     presetId: PresetId,
-    opts: { segmentSec?: number; crop916?: boolean } = {},
+    opts: { segmentSec?: number; crop916?: boolean; edit?: EditState } = {},
   ) => {
     if (!info) return;
     const caps = await getCaps();
@@ -168,6 +176,9 @@ export const App: React.FC = () => {
       plan(info, presetId, caps, {
         segmentDurationSec: opts.segmentSec ?? segmentSec,
         crop916: opts.crop916 ?? crop916,
+        trimStartSec: (opts.edit ?? store.edit).trimStart,
+        trimEndSec: (opts.edit ?? store.edit).trimEnd,
+        cropX: (opts.edit ?? store.edit).cropX,
       }),
     );
   };
@@ -194,6 +205,7 @@ export const App: React.FC = () => {
     setMediaInfo(null);
     setPlan(null);
     setCrop916(false);
+    store.setEdit(DEFAULT_EDIT);
     setIsAnalyzing(true);
     setScreen('analysis');
 
@@ -450,6 +462,9 @@ export const App: React.FC = () => {
         preset: currentPresetId,
         segmentSec: currentPlan?.segmentSec,
         crop916,
+        trimStart: store.edit.trimStart,
+        trimEnd: store.edit.trimEnd,
+        cropX: store.edit.cropX,
         signal,
         onProgress: setProgress,
       });
@@ -524,6 +539,11 @@ export const App: React.FC = () => {
             onSelectSegmentSec={handleSegmentSec}
             crop916={crop916}
             onToggleCrop916={handleToggleCrop916}
+            edit={store.edit}
+            onEdit={(e) => {
+              store.setEdit(e);
+              void replan(mediaInfo, currentPresetId, { edit: e });
+            }}
             queueIndex={currentFileIndex}
             queueTotal={fileQueue.length}
             canOptimize={!error?.offerServer}
