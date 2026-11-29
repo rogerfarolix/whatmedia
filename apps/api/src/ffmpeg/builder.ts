@@ -12,6 +12,8 @@ export interface FfmpegSegmentArgs {
   /** Source transfer characteristic, used to tag the input of the tone-mapping chain */
   hdrTransfer?: 'hlg' | 'pq';
   fit?: 'cover' | 'contain' | 'fill';
+  /** Region of the (rotated) source kept before scaling, for the 9:16 crop */
+  crop?: { left: number; top: number; width: number; height: number };
   keyframeIntervalSec?: number;
   profile?: 'high' | 'main' | 'baseline';
   level?: string;
@@ -65,10 +67,14 @@ export function buildFfmpegArgs(args: FfmpegSegmentArgs): string[] {
     progress = false,
   } = args;
 
+  const cropExpr = args.crop
+    ? `crop=${Math.round(args.crop.width)}:${Math.round(args.crop.height)}:${Math.round(args.crop.left)}:${Math.round(args.crop.top)},`
+    : '';
   const scaleExpr =
-    fit === 'cover'
+    cropExpr +
+    (fit === 'cover'
       ? `scale=${width}:${height}:force_original_aspect_ratio=increase:flags=lanczos,crop=${width}:${height}`
-      : containScale(width, height);
+      : containScale(width, height));
 
   // Reference HDR → SDR conversion (docs/03 §5): linearise, BT.2020 → BT.709, Hable tone curve.
   const tin = hdrTransfer === 'pq' ? 'smpte2084' : 'arib-std-b67';

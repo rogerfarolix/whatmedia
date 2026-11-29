@@ -89,6 +89,7 @@ async function encodeSegment(
         // plan() computes aspect-correct dimensions, so 'contain' never letterboxes;
         // 'cover' is used for the opt-in 9:16 crop.
         fit: v?.fit ?? 'contain',
+        ...(v?.crop ? { crop: v.crop } : {}),
         bitrate: Math.max(1, Math.round(videoBitrate)),
         frameRate: v?.fps ?? 30,
         keyFrameInterval: v?.keyframeIntervalSec ?? 2,

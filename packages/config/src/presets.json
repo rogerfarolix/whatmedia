@@ -1,7 +1,10 @@
 {
   "status-hd": {
     "id": "status-hd",
-    "label": { "fr": "Statut HD", "en": "Status HD" },
+    "label": {
+      "fr": "Statut HD",
+      "en": "Status HD"
+    },
     "description": {
       "fr": "Résolution et netteté maximales pour les statuts",
       "en": "Maximum resolution and sharpness for statuses"
@@ -15,7 +18,7 @@
       "codec": "avc1.640028",
       "profile": "high",
       "level": "4.0",
-      "targetBps": 5000000,
+      "targetBps": 8000000,
       "minBps": 1500000,
       "keyframeIntervalSec": 2
     },
@@ -34,7 +37,10 @@
   },
   "status-light": {
     "id": "status-light",
-    "label": { "fr": "Statut léger", "en": "Status Light" },
+    "label": {
+      "fr": "Statut léger",
+      "en": "Status Light"
+    },
     "description": {
       "fr": "Fichier plus petit, réseau lent",
       "en": "Smaller file, slow network"
@@ -48,7 +54,7 @@
       "codec": "avc1.64001f",
       "profile": "high",
       "level": "3.1",
-      "targetBps": 2500000,
+      "targetBps": 3500000,
       "minBps": 800000,
       "keyframeIntervalSec": 2
     },
@@ -67,7 +73,10 @@
   },
   "chat-hd": {
     "id": "chat-hd",
-    "label": { "fr": "Discussion HD", "en": "Chat HD" },
+    "label": {
+      "fr": "Discussion HD",
+      "en": "Chat HD"
+    },
     "description": {
       "fr": "Qualité maximale pour les messages privés",
       "en": "Maximum quality for private messages"
@@ -81,7 +90,7 @@
       "codec": "avc1.640028",
       "profile": "high",
       "level": "4.0",
-      "targetBps": 6000000,
+      "targetBps": 8000000,
       "minBps": 1500000,
       "keyframeIntervalSec": 2
     },
@@ -100,7 +109,10 @@
   },
   "chat-compact": {
     "id": "chat-compact",
-    "label": { "fr": "Discussion compacte", "en": "Chat Compact" },
+    "label": {
+      "fr": "Discussion compacte",
+      "en": "Chat Compact"
+    },
     "description": {
       "fr": "Ultra-léger pour envoi rapide en 3G/4G",
       "en": "Ultra-light for fast sending on mobile data"
@@ -133,7 +145,10 @@
   },
   "status-photo": {
     "id": "status-photo",
-    "label": { "fr": "Photo statut", "en": "Status Photo" },
+    "label": {
+      "fr": "Photo statut",
+      "en": "Status Photo"
+    },
     "description": {
       "fr": "Photo optimisée pour les statuts",
       "en": "Optimized photo for statuses"
@@ -143,7 +158,7 @@
     "image": {
       "width": 1440,
       "height": 2560,
-      "quality": 0.9,
+      "quality": 0.92,
       "format": "jpeg"
     },
     "color": {
@@ -154,4 +169,3 @@
     }
   }
 }
-

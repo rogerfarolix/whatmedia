@@ -8,6 +8,11 @@ export interface PlanOverrides {
   width?: number;
   height?: number;
   crop916?: boolean;
+  /** Keep only this part of the video (seconds, in the source timeline) */
+  trimStartSec?: number;
+  trimEndSec?: number;
+  /** Horizontal position of the 9:16 crop window: 0 = left edge, 0.5 = centre, 1 = right edge */
+  cropX?: number;
 }
 
 /** Container/muxing overhead reserved in the bitrate budget (bits/s) */
@@ -86,7 +91,14 @@ export function plan(
     selectedPreset.kind === 'video' ? selectedPreset : (presets['status-hd'] as VideoPreset);
   const lightPreset = presets['status-light'] as VideoPreset;
   const notes: PlanNote[] = [];
-  const duration = Math.max(0, info.durationSec ?? 0);
+  const sourceDuration = Math.max(0, info.durationSec ?? 0);
+  // Trim: the plan works on the kept range, then shifts parts back to source time.
+  const trimStart = Math.min(Math.max(0, overrides?.trimStartSec ?? 0), sourceDuration);
+  const trimEnd = Math.max(
+    trimStart,
+    Math.min(sourceDuration, overrides?.trimEndSec !== undefined ? overrides.trimEndSec : sourceDuration),
+  );
+  const duration = trimEnd - trimStart;
 
   // 1. Engine — ffmpeg.wasm was rejected by spike S3, so no WebCodecs means server fallback.
   const canEncodeLocally = caps.webcodecs && (caps.avcEncode || caps.avcEncode720);
@@ -140,6 +152,12 @@ export function plan(
       });
     }
   }
+  if (trimStart > 0) {
+    for (const s of segments) {
+      s.startSec = Math.round((s.startSec + trimStart) * 1000) / 1000;
+      s.endSec = Math.round((s.endSec + trimStart) * 1000) / 1000;
+    }
+  }
 
   // 4. Bitrate — the longest part drives the budget.
   const maxSegmentLen = segments.reduce((max, s) => Math.max(max, s.endSec - s.startSec), 1);
@@ -170,16 +188,34 @@ export function plan(
   let width: number;
   let height: number;
   let fit: 'cover' | 'contain';
+  let crop: NonNullable<Plan['video']>['crop'];
 
   if (crop916) {
-    // Full-screen vertical 9:16, cropped from the centre. Never upscale: the output height is
-    // bounded by the source height, so a 1920×1080 landscape gives 606×1080 real pixels.
+    // Full-screen vertical 9:16. Never upscale: the output height is bounded by the source height,
+    // so a 1920×1080 landscape gives 606×1080 real pixels.
     const boxShort = Math.min(boxW, boxH);
     const boxLong = Math.max(boxW, boxH);
     const srcH = info.height > 0 ? info.height : boxLong;
     height = even(Math.min(boxLong, srcH));
     width = even(Math.min(boxShort, (height * 9) / 16));
     fit = 'cover';
+    // Explicit crop window when the source size is known, so the user can choose what is kept.
+    if (info.width > 0 && info.height > 0) {
+      // Full source height, width at exactly the output aspect, so nothing is stretched.
+      let cropH = even(info.height);
+      let cropW = even((cropH * width) / height);
+      if (cropW > info.width) {
+        cropW = even(info.width);
+        cropH = Math.min(even(info.height), even((cropW * height) / width));
+      }
+      const pos = Math.min(1, Math.max(0, overrides?.cropX ?? 0.5));
+      // Offsets may be 0 (unlike sizes): even, floor, never negative.
+      const offset = (n: number) => Math.max(0, Math.floor(n) - (Math.floor(n) % 2));
+      const left = offset((info.width - cropW) * pos);
+      const top = offset((info.height - cropH) / 2);
+      crop = { left, top, width: cropW, height: cropH };
+      fit = 'contain';
+    }
   } else {
     ({ width, height } = fitInBox(info.width, info.height, boxW, boxH));
     // Dimensions already match the source aspect ratio, so 'contain' adds no visible bars.
@@ -208,6 +244,7 @@ export function plan(
       toneMap,
       keyframeIntervalSec: vidPreset.video.keyframeIntervalSec,
       fit,
+      ...(crop ? { crop } : {}),
     },
     audio: {
       mode: 'passthrough',

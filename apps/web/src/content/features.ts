@@ -104,7 +104,7 @@ export const features: Feature[] = [
         'Côté long jusqu’à 2560 px et côté court jusqu’à 1440 px, proportions conservées, jamais d’agrandissement.',
         'Réduction en plusieurs paliers pour éviter le crénelage.',
         'Orientation de l’appareil photo appliquée, puis toutes les métadonnées supprimées (dont la position GPS).',
-        'JPEG en couleurs sRGB, qualité 90 %.',
+        'JPEG en couleurs sRGB, qualité 92 %.',
         'Les zones transparentes des PNG et WebP deviennent blanches au lieu de noires.',
       ],
       steps: [
@@ -130,7 +130,7 @@ export const features: Feature[] = [
         'Long side up to 2560 px and short side up to 1440 px, aspect ratio kept, never upscaled.',
         'Downscaled in several steps to avoid aliasing.',
         'Camera orientation applied, then all metadata removed (GPS location included).',
-        'JPEG in sRGB colours, 90% quality.',
+        'JPEG in sRGB colours, 92% quality.',
         'Transparent areas of PNG and WebP become white instead of black.',
       ],
       steps: [
@@ -157,7 +157,7 @@ export const features: Feature[] = [
         'Pour une conversation, la vidéo reste en un seul fichier tant qu’elle tient sous 16 Mo avec un débit correct. Sinon, elle est coupée en parties égales.',
       forWho: 'Pour envoyer une vidéo à un contact ou un groupe, en bonne qualité ou en version légère pour les réseaux lents.',
       what: [
-        'Discussion HD : jusqu’à 1920 px sur le côté long, débit visé 6 Mbit/s.',
+        'Discussion HD : jusqu’à 1920 px sur le côté long, débit visé jusqu’à 8 Mbit/s.',
         'Discussion compacte : jusqu’à 720 × 1280, débit visé 1,5 Mbit/s, pour les réseaux 3G et 4G.',
         'Un seul fichier quand la vidéo est assez courte, sinon des parties égales, chacune sous 16 Mo.',
         'Même encodage que pour les statuts : H.264, AAC, MP4 prêt à la lecture.',
@@ -182,7 +182,7 @@ export const features: Feature[] = [
         'For a conversation, the video stays in a single file as long as it fits under 16 MB at a reasonable bitrate. Otherwise it is split into equal parts.',
       forWho: 'To send a video to a contact or a group, in good quality or as a light version for slow networks.',
       what: [
-        'Chat HD: up to 1920 px on the long side, 6 Mbit/s target bitrate.',
+        'Chat HD: up to 1920 px on the long side, up to 8 Mbit/s target bitrate.',
         'Chat Compact: up to 720 × 1280, 1.5 Mbit/s target bitrate, for 3G and 4G networks.',
         'A single file when the video is short enough, otherwise equal parts, each under 16 MB.',
         'Same encoding as for statuses: H.264, AAC, streaming-ready MP4.',

@@ -113,5 +113,13 @@ describe('buildFfmpegArgs', () => {
     expect(args).toContain('-map_metadata');
     expect(args[args.indexOf('-q:v') + 1]).toBe('4');
   });
-});
 
+  it('crops the chosen 9:16 window before scaling', () => {
+    const args = buildFfmpegArgs({
+      inputPath: 'in', outputPath: 'out.mp4', startSec: 0, durationSec: 10, width: 606, height: 1080,
+      fps: 30, videoBitrateBps: 4_000_000, audioBitrateBps: 128_000,
+      crop: { left: 0, top: 0, width: 606, height: 1080 },
+    });
+    expect(args[args.indexOf('-vf') + 1]!.startsWith('crop=606:1080:0:0,')).toBe(true);
+  });
+});

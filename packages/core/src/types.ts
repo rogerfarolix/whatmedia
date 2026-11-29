@@ -48,6 +48,8 @@ export interface Plan {
     toneMap: boolean;
     keyframeIntervalSec?: number;
     fit?: 'cover' | 'contain' | 'fill';
+    /** Region of the source (display coordinates) kept before resizing, for the 9:16 crop */
+    crop?: { left: number; top: number; width: number; height: number };
   };
   audio?: {
     mode: 'passthrough' | 'encode';

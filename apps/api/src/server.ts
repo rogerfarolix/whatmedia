@@ -79,6 +79,9 @@ interface Job {
   preset: PresetId;
   segmentSec?: number;
   crop916: boolean;
+  trimStartSec?: number;
+  trimEndSec?: number;
+  cropX?: number;
   hint: 'video' | 'image';
   dir: string;
   inputPath: string;
@@ -177,6 +180,9 @@ async function processJob(job: Job, log: FastifyInstance['log']): Promise<void> 
     const p: Plan = plan(info, presetId, SERVER_CAPS, {
       segmentDurationSec: job.segmentSec,
       crop916: job.crop916,
+      trimStartSec: job.trimStartSec,
+      trimEndSec: job.trimEndSec,
+      cropX: job.cropX,
     });
 
     if (info.kind === 'image' && p.image) {
@@ -226,6 +232,7 @@ async function processJob(job: Job, log: FastifyInstance['log']): Promise<void> 
               needsToneMap: p.video.toneMap,
               hdrTransfer: info.hdr === 'pq' ? 'pq' : 'hlg',
               fit: p.video.fit,
+              crop: p.video.crop,
               keyframeIntervalSec: p.video.keyframeIntervalSec,
               profile: preset.video.profile,
               level: preset.video.level,
@@ -272,6 +279,13 @@ async function processJob(job: Job, log: FastifyInstance['log']): Promise<void> 
       'job finished',
     );
   }
+}
+
+/** Optional numeric form field, clamped; undefined when absent or not a number */
+function num(v: string | undefined, min: number, max: number): number | undefined {
+  if (v === undefined || v === '') return undefined;
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : undefined;
 }
 
 const routes: FastifyPluginAsync = async (server) => {
@@ -397,6 +411,9 @@ const routes: FastifyPluginAsync = async (server) => {
         preset: presetId,
         segmentSec,
         crop916: field('crop916') === 'true',
+        trimStartSec: num(field('trimStart'), 0, 36_000),
+        trimEndSec: num(field('trimEnd'), 0, 36_000),
+        cropX: num(field('cropX'), 0, 1),
         hint: sniffed === 'image' || presets[presetId]?.kind === 'image' ? 'image' : 'video',
         dir,
         inputPath,

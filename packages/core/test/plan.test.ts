@@ -147,7 +147,7 @@ describe('plan() pure decision engine', () => {
       'status-photo',
       mockCaps,
     );
-    expect(p.image?.quality).toBe(0.9);
+    expect(p.image?.quality).toBe(0.92);
     expect(p.image!.width).toBeLessThanOrEqual(1440);
     expect(p.image!.height).toBeLessThanOrEqual(2560);
     expect(p.image!.width / p.image!.height).toBeCloseTo(0.75, 2);
@@ -175,7 +175,7 @@ describe('plan() pure decision engine', () => {
 
   it('applies crop916 with fit cover and a 9:16 output, without upscaling', () => {
     const p = plan(video({ width: 1920, height: 1080 }), 'status-hd', mockCaps, { crop916: true });
-    expect(p.video?.fit).toBe('cover');
+    expect(p.video?.crop).toBeDefined();
     expect(p.video?.height).toBe(1080);
     expect(p.video!.width / p.video!.height).toBeCloseTo(9 / 16, 1);
   });
@@ -184,6 +184,41 @@ describe('plan() pure decision engine', () => {
     const p = plan(video({ width: 3840, height: 2160 }), 'status-hd', mockCaps, { crop916: true });
     expect(p.video?.width).toBe(1080);
     expect(p.video?.height).toBe(1920);
+  });
+});
+
+describe('trim and crop position', () => {
+  it('splits only the kept range and keeps source timestamps', () => {
+    const p = plan(video({ durationSec: 200 }), 'status-hd', mockCaps, {
+      segmentDurationSec: 30,
+      trimStartSec: 50,
+      trimEndSec: 110,
+    });
+    expect(p.segments.map((s) => [s.startSec, s.endSec])).toEqual([
+      [50, 80],
+      [80, 110],
+    ]);
+  });
+
+  it('clamps an invalid trim to the video', () => {
+    const p = plan(video({ durationSec: 20 }), 'status-hd', mockCaps, { trimStartSec: -5, trimEndSec: 99 });
+    expect(p.segments).toEqual([{ startSec: 0, endSec: 20, targetBytes: expect.any(Number) }]);
+  });
+
+  it('places the 9:16 crop window where the user chose', () => {
+    const left = plan(video({ width: 1920, height: 1080 }), 'status-hd', mockCaps, { crop916: true, cropX: 0 });
+    const right = plan(video({ width: 1920, height: 1080 }), 'status-hd', mockCaps, { crop916: true, cropX: 1 });
+    const centre = plan(video({ width: 1920, height: 1080 }), 'status-hd', mockCaps, { crop916: true });
+    expect(left.video?.crop).toEqual({ left: 0, top: 0, width: 606, height: 1080 });
+    expect(right.video?.crop?.left).toBe(1920 - 606);
+    expect(centre.video?.crop?.left).toBe(656);
+    expect(left.video?.width).toBe(606);
+    expect(left.video?.height).toBe(1080);
+  });
+
+  it('uses the full 16 MB budget for short status videos (higher cap)', () => {
+    const p = plan(video({ durationSec: 15 }), 'status-hd', mockCaps);
+    expect(p.video?.bitrate).toBe(8_000_000);
   });
 });
 
