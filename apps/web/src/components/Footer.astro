@@ -1,43 +1,46 @@
 ---
 import Logo from './Logo.astro';
-import { routes, ui, REPO_URL, type Lang } from '../i18n/site';
+import { routes, ui, REPO_URL, homes, pageLang, type SiteLang } from '../i18n/site';
 import { features, featurePath } from '../content/features';
 
 interface Props {
-  lang: Lang;
+  lang: SiteLang;
 }
 
 const { lang } = Astro.props;
 const t = ui[lang];
 const f = t.footer;
+const pl = pageLang(lang);
+/** Feature pages are listed by title only in French and English (their own language) */
+const featureLinks = lang === pl ? features.map((x) => ({ href: featurePath(x, pl), label: x[pl].title })) : [{ href: routes.features[pl], label: t.nav.features }];
 
 const columns = [
   {
     title: f.product,
     links: [
-      ...features.map((x) => ({ href: featurePath(x, lang), label: x[lang].title })),
-      { href: routes.howItWorks[lang], label: t.nav.howItWorks },
-      { href: routes.tutorial[lang], label: t.nav.tutorial },
-      { href: routes.guides[lang], label: t.nav.guides },
-      { href: routes.measurements[lang], label: f.measurements },
-      { href: routes.statistics[lang], label: f.statistics },
+      ...featureLinks,
+      { href: routes.howItWorks[pl], label: t.nav.howItWorks },
+      { href: routes.tutorial[pl], label: t.nav.tutorial },
+      { href: routes.guides[pl], label: t.nav.guides },
+      { href: routes.measurements[pl], label: f.measurements },
+      { href: routes.statistics[pl], label: f.statistics },
     ],
   },
   {
     title: f.project,
     links: [
-      { href: routes.about[lang], label: t.nav.about },
-      { href: routes.faq[lang], label: t.nav.faq },
-      { href: routes.contact[lang], label: t.nav.contact },
+      { href: routes.about[pl], label: t.nav.about },
+      { href: routes.faq[pl], label: t.nav.faq },
+      { href: routes.contact[pl], label: t.nav.contact },
       { href: REPO_URL, label: f.source, external: true },
     ],
   },
   {
     title: f.legalCol,
     links: [
-      { href: routes.privacy[lang], label: f.privacy },
-      { href: routes.terms[lang], label: f.terms },
-      { href: routes.legal[lang], label: f.legal },
+      { href: routes.privacy[pl], label: f.privacy },
+      { href: routes.terms[pl], label: f.terms },
+      { href: routes.legal[pl], label: f.legal },
     ],
   },
 ];
@@ -47,7 +50,7 @@ const columns = [
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
     <div class="grid grid-cols-1 gap-10 md:grid-cols-5">
       <div class="md:col-span-2 space-y-4">
-        <a href={routes.home[lang]} class="inline-flex items-center gap-2.5">
+        <a href={homes[lang]} class="inline-flex items-center gap-2.5">
           <Logo class="h-8 w-8" />
           <span class="text-lg font-semibold tracking-tight text-wm-ink">WhatMedia</span>
         </a>
@@ -87,6 +90,7 @@ const columns = [
     <div class="mt-10 border-t border-wm-border pt-6 text-xs text-wm-muted space-y-2">
       <p>{f.disclaimer}</p>
       <p>{f.credit}</p>
+      {f.otherPages && <p>{f.otherPages}</p>}
     </div>
   </div>
 </footer>

@@ -2,14 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import Phone from '../components/Phone.astro';
-import { routes, REPO_URL, CONTACT_EMAIL, SITE_URL, type Lang } from '../i18n/site';
+import { routes, homes, pageLang, REPO_URL, CONTACT_EMAIL, SITE_URL, type SiteLang } from '../i18n/site';
 import { features, featurePath } from '../content/features';
 import { faq } from '../content/faq';
 
 interface Props {
-  lang: Lang;
+  lang: SiteLang;
 }
 const { lang } = Astro.props;
+const pl = pageLang(lang);
 const shot = (name: string) => `/shots/${lang}-${name}.webp`;
 
 const c = {
@@ -26,7 +27,7 @@ const c = {
     github: 'Voir le code',
     facts: ['Gratuit, sans compte', 'Rien n’est envoyé', 'iPhone et Android'],
     shots: [
-      { name: 'analysis', alt: 'Écran d’analyse : vidéo de 2 min 30, découpée en 3 parties de 60 secondes en 1080 × 1920.', caption: 'Analyse' },
+      { name: 'analysis', alt: 'Écran d’analyse : vidéo horizontale de 1 min 15 recadrée en 9:16 et découpée en 2 parties, avec l’aperçu du cadre.', caption: 'Analyse' },
       { name: 'processing', alt: 'Écran de traitement : optimisation en cours sur le téléphone, avec le temps restant.', caption: 'Optimisation' },
       { name: 'results', alt: 'Écran de résultats : trois parties prêtes, chacune sous 16 Mo, avec les boutons Partager et Enregistrer.', caption: 'Partage' },
     ],
@@ -66,6 +67,9 @@ const c = {
     faqLink: 'Toutes les questions',
     faqMore: 'Une autre question ?',
     faqWrite: 'Écris-nous',
+    statsTitle: 'WhatMedia en chiffres',
+    stats: [['files', 'fichiers préparés'], ['videos', 'vidéos'], ['parts', 'parties créées']],
+    statsNote: 'Comptés de façon anonyme, sans cookie ni identifiant',
     finalTitle: 'Ton prochain statut mérite mieux.',
     finalText: 'Gratuit, sans inscription, dans Safari et Chrome. Ajoute-le à ton écran d’accueil en deux gestes.',
     finalAlt: 'Écran d’accueil de WhatMedia sur un téléphone.',
@@ -83,7 +87,7 @@ const c = {
     github: 'See the code',
     facts: ['Free, no account', 'Nothing is uploaded', 'iPhone and Android'],
     shots: [
-      { name: 'analysis', alt: 'Analysis screen: a 2 min 30 video, split into three 60-second parts at 1080 × 1920.', caption: 'Analysis' },
+      { name: 'analysis', alt: 'Analysis screen: a 1 min 15 landscape video cropped to 9:16 and split into 2 parts, with the frame preview.', caption: 'Analysis' },
       { name: 'processing', alt: 'Processing screen: optimization running on the phone, with the time left.', caption: 'Optimization' },
       { name: 'results', alt: 'Results screen: three parts ready, each under 16 MB, with Share and Save buttons.', caption: 'Sharing' },
     ],
@@ -123,11 +127,167 @@ const c = {
     faqLink: 'All questions',
     faqMore: 'Another question?',
     faqWrite: 'Write to us',
+    statsTitle: 'WhatMedia in numbers',
+    stats: [['files', 'files prepared'], ['videos', 'videos'], ['parts', 'parts created']],
+    statsNote: 'Counted anonymously, with no cookie or identifier',
     finalTitle: 'Your next status deserves better.',
     finalText: 'Free, no sign-up, in Safari and Chrome. Add it to your home screen in two taps.',
     finalAlt: 'WhatMedia home screen on a phone.',
   },
+  pt: {
+    title: 'WhatMedia: prepare seus vídeos e fotos para o status do WhatsApp',
+    description:
+      'Ferramenta gratuita que divide, redimensiona e converte seus vídeos e fotos para o status do WhatsApp, direto no celular. Sem conta, código aberto.',
+    badge: 'Código aberto · Licença MIT · v1.1',
+    h1a: 'Seus status do WhatsApp,',
+    h1em: 'preparados',
+    h1b: 'para ficarem nítidos.',
+    lead: 'O WhatMedia divide, redimensiona e converte seus vídeos e fotos no formato certo para o WhatsApp. Tudo acontece no seu celular.',
+    cta: 'Abrir o WhatMedia',
+    github: 'Ver o código',
+    facts: ['Grátis, sem conta', 'Nada é enviado', 'iPhone e Android'],
+    shots: [
+      { name: 'analysis', alt: 'Tela de análise: vídeo horizontal de 1 min 15 recortado em 9:16 e dividido em 2 partes, com a prévia do enquadramento.', caption: 'Análise' },
+      { name: 'processing', alt: 'Tela de processamento: otimização em andamento no celular.', caption: 'Otimização' },
+      { name: 'results', alt: 'Tela de resultados: partes prontas, cada uma com menos de 16 MB, com os botões Compartilhar e Salvar.', caption: 'Compartilhar' },
+    ],
+    worksWith: 'Funciona com',
+    formats: ['iPhone', 'Android', 'MP4', 'MOV', 'HEVC', 'HEIC', 'JPEG', 'PNG', 'WebP'],
+    servicesKicker: 'Recursos',
+    servicesTitle: 'Quatro ferramentas. Um objetivo: partir do melhor arquivo possível.',
+    more: 'Saiba mais',
+    services: [
+      ['Vídeos para o status', 'Seu vídeo é dividido em partes da duração que você escolher, e cada parte é codificada para ficar abaixo de 16 MB com a maior taxa de bits possível.'],
+      ['Fotos para o status', 'A foto é redimensionada sem distorção, seus metadados são removidos e ela é salva em JPEG sRGB.'],
+      ['Vídeos para conversas', 'Numa conversa, o vídeo fica num único arquivo enquanto couber em 16 MB com boa taxa de bits. Senão, é dividido em partes iguais.'],
+      ['Servidor de reserva', 'Se o seu aparelho não consegue processar um arquivo, o WhatMedia oferece fazer isso no servidor. Nada é enviado sem o seu acordo.'],
+    ],
+    batchKicker: 'Novo',
+    batchTitle: 'Toda a sua seleção, preparada de uma vez.',
+    batchText:
+      'Escolha até 20 fotos e vídeos da galeria. Você define o formato uma vez, o WhatMedia processa um após o outro, e você compartilha tudo de uma vez ou arquivo por arquivo.',
+    batchPoints: ['Ajustes comuns, as fotos vão sozinhas para o formato certo', 'Um arquivo com erro não bloqueia os outros', 'Botões “Compartilhar tudo” e “Salvar tudo”'],
+    batchAlt: 'Tela de seleção múltipla: vídeos e fotos prontos para serem otimizados juntos.',
+    exampleKicker: 'Exemplo concreto',
+    exampleTitle: 'Um vídeo de iPhone de 2 min 30, gravado em HDR.',
+    exampleHead: ['Duração das partes', 'Partes', 'Resolução', 'Taxa de vídeo'],
+    exampleRows: [
+      ['30 s', '5', '1080 × 1920', '3,9 Mbit/s'],
+      ['60 s', '3', '1080 × 1920', '1,8 Mbit/s'],
+      ['90 s', '2', '720 × 1280', '1,1 Mbit/s'],
+    ],
+    exampleAlways: 'Em todos os casos: cores HDR convertidas, no máximo 30 quadros por segundo, cada arquivo abaixo de 16 MB.',
+    exampleNote: 'Valores calculados pelo WhatMedia para respeitar o limite de 16 MB. Não são medições de qualidade depois de passar pelo WhatsApp.',
+    privacyKicker: 'Privacidade',
+    privacyTitle: 'Seus arquivos continuam seus.',
+    privacyLead: 'O processamento acontece no seu navegador. Sem conta, sem cookie, sem rastreador.',
+    privacy: [
+      ['shield', 'No seu celular', 'Suas fotos e vídeos não saem do aparelho durante o processamento.'],
+      ['server', 'Servidor só se você pedir', 'Se o aparelho não conseguir, um servidor de reserva é oferecido. Nada sai sem o seu acordo, e o arquivo é apagado em até 15 minutos.'],
+      ['info', 'Nenhuma promessa impossível', 'O WhatsApp sempre recomprime o que é publicado. O WhatMedia prepara o melhor arquivo de partida, nada mais.'],
+      ['github', 'Código aberto', 'Todo o código é público sob a licença MIT: qualquer pessoa pode verificar o que o app faz.'],
+    ],
+    privacyLink: 'Ler a política de privacidade (em inglês)',
+    faqKicker: 'Perguntas frequentes',
+    faqTitle: 'Antes que você pergunte.',
+    faq: [
+      ['O WhatMedia remove a compressão do WhatsApp?', 'Não, ninguém consegue: o WhatsApp sempre recodifica o que é publicado. O WhatMedia prepara o arquivo antes (tamanho, taxa de bits, divisão, cores) para você partir da melhor base possível.'],
+      ['É mesmo grátis?', 'Sim. O WhatMedia é grátis, sem anúncios, sem conta e sem marca d’água. O código é publicado sob a licença MIT.'],
+      ['Meus vídeos são enviados para um servidor?', 'Não por padrão: o processamento acontece no navegador, no seu celular. O servidor de reserva só é oferecido se o aparelho não conseguir processar o arquivo, e só com o seu acordo. O arquivo é apagado lá em até 15 minutos.'],
+      ['Preciso instalar um aplicativo?', 'Não. O WhatMedia abre no Safari ou no Chrome. Você pode adicioná-lo à tela inicial para abrir como um app, e ele funciona offline (exceto o servidor de reserva).'],
+      ['Por que dividir meu vídeo em várias partes?', 'Cada status tem uma duração máxima e um arquivo enviado não pode passar de 16 MB. Com partes mais curtas, cada segundo de vídeo tem mais taxa de bits, então a imagem fica mais nítida.'],
+    ],
+    faqLink: 'Todas as perguntas (em inglês)',
+    faqMore: 'Outra pergunta?',
+    faqWrite: 'Escreva para nós',
+    statsTitle: 'WhatMedia em números',
+    stats: [['files', 'arquivos preparados'], ['videos', 'vídeos'], ['parts', 'partes criadas']],
+    statsNote: 'Contados de forma anônima, sem cookie nem identificador',
+    finalTitle: 'Seu próximo status merece mais.',
+    finalText: 'Grátis, sem cadastro, no Safari e no Chrome. Adicione à tela inicial em dois toques.',
+    finalAlt: 'Tela inicial do WhatMedia num celular.',
+  },
+  es: {
+    title: 'WhatMedia: prepara tus vídeos y fotos para los estados de WhatsApp',
+    description:
+      'Herramienta gratuita que divide, redimensiona y convierte tus vídeos y fotos para los estados de WhatsApp, en tu teléfono. Sin cuenta, código abierto.',
+    badge: 'Código abierto · Licencia MIT · v1.1',
+    h1a: 'Tus estados de WhatsApp,',
+    h1em: 'preparados',
+    h1b: 'para verse nítidos.',
+    lead: 'WhatMedia divide, redimensiona y convierte tus vídeos y fotos al formato adecuado para WhatsApp. Todo ocurre en tu teléfono.',
+    cta: 'Abrir WhatMedia',
+    github: 'Ver el código',
+    facts: ['Gratis, sin cuenta', 'No se envía nada', 'iPhone y Android'],
+    shots: [
+      { name: 'analysis', alt: 'Pantalla de análisis: vídeo horizontal de 1 min 15 recortado a 9:16 y dividido en 2 partes, con la vista previa del encuadre.', caption: 'Análisis' },
+      { name: 'processing', alt: 'Pantalla de procesamiento: optimización en curso en el teléfono.', caption: 'Optimización' },
+      { name: 'results', alt: 'Pantalla de resultados: partes listas, cada una por debajo de 16 MB, con los botones Compartir y Guardar.', caption: 'Compartir' },
+    ],
+    worksWith: 'Funciona con',
+    formats: ['iPhone', 'Android', 'MP4', 'MOV', 'HEVC', 'HEIC', 'JPEG', 'PNG', 'WebP'],
+    servicesKicker: 'Funciones',
+    servicesTitle: 'Cuatro herramientas. Un objetivo: partir del mejor archivo posible.',
+    more: 'Más información',
+    services: [
+      ['Vídeos para el estado', 'Tu vídeo se divide en partes de la duración que elijas, y cada parte se codifica para quedar por debajo de 16 MB con la mayor tasa de bits posible.'],
+      ['Fotos para el estado', 'La foto se redimensiona sin deformarse, se eliminan sus metadatos y se guarda en JPEG sRGB.'],
+      ['Vídeos para chats', 'En un chat, el vídeo queda en un solo archivo mientras quepa en 16 MB con una buena tasa de bits. Si no, se divide en partes iguales.'],
+      ['Servidor de respaldo', 'Si tu dispositivo no puede procesar un archivo, WhatMedia ofrece hacerlo en su servidor. No se envía nada sin tu permiso.'],
+    ],
+    batchKicker: 'Nuevo',
+    batchTitle: 'Toda tu selección, preparada de una vez.',
+    batchText:
+      'Elige hasta 20 fotos y vídeos de tu galería. Ajustas el formato una sola vez, WhatMedia los procesa uno tras otro y luego compartes todo de una vez o archivo por archivo.',
+    batchPoints: ['Ajustes comunes, las fotos pasan solas al formato adecuado', 'Un archivo que falla no bloquea a los demás', 'Botones “Compartir todo” y “Guardar todo”'],
+    batchAlt: 'Pantalla de selección múltiple: vídeos y fotos listos para optimizarse juntos.',
+    exampleKicker: 'Ejemplo concreto',
+    exampleTitle: 'Un vídeo de iPhone de 2 min 30, grabado en HDR.',
+    exampleHead: ['Duración de las partes', 'Partes', 'Resolución', 'Tasa de vídeo'],
+    exampleRows: [
+      ['30 s', '5', '1080 × 1920', '3,9 Mbit/s'],
+      ['60 s', '3', '1080 × 1920', '1,8 Mbit/s'],
+      ['90 s', '2', '720 × 1280', '1,1 Mbit/s'],
+    ],
+    exampleAlways: 'En todos los casos: colores HDR convertidos, 30 fotogramas por segundo como máximo, cada archivo por debajo de 16 MB.',
+    exampleNote: 'Valores calculados por WhatMedia para respetar el límite de 16 MB. No son mediciones de calidad después de pasar por WhatsApp.',
+    privacyKicker: 'Privacidad',
+    privacyTitle: 'Tus archivos siguen siendo tuyos.',
+    privacyLead: 'El procesamiento ocurre en tu navegador. Sin cuenta, sin cookies, sin rastreadores.',
+    privacy: [
+      ['shield', 'En tu teléfono', 'Tus fotos y vídeos no salen de tu dispositivo durante el procesamiento.'],
+      ['server', 'Servidor solo si lo pides', 'Si tu dispositivo no puede, se ofrece un servidor de respaldo. No sale nada sin tu permiso, y el archivo se borra en un máximo de 15 minutos.'],
+      ['info', 'Ninguna promesa imposible', 'WhatsApp siempre recomprime lo que se publica. WhatMedia prepara el mejor archivo de partida, nada más.'],
+      ['github', 'Código abierto', 'Todo el código es público bajo licencia MIT: cualquiera puede comprobar lo que hace la app.'],
+    ],
+    privacyLink: 'Leer la política de privacidad (en inglés)',
+    faqKicker: 'Preguntas frecuentes',
+    faqTitle: 'Antes de que preguntes.',
+    faq: [
+      ['¿WhatMedia elimina la compresión de WhatsApp?', 'No, nadie puede: WhatsApp siempre recodifica lo que se publica. WhatMedia prepara el archivo antes (tamaño, tasa de bits, división, colores) para que partas de la mejor base posible.'],
+      ['¿De verdad es gratis?', 'Sí. WhatMedia es gratis, sin anuncios, sin cuenta y sin marca de agua. El código se publica bajo licencia MIT.'],
+      ['¿Mis vídeos se envían a un servidor?', 'No por defecto: el procesamiento ocurre en tu navegador, en tu teléfono. El servidor de respaldo solo se ofrece si tu dispositivo no puede procesar el archivo, y solo con tu permiso. El archivo se borra allí en un máximo de 15 minutos.'],
+      ['¿Hay que instalar una aplicación?', 'No. WhatMedia se abre en Safari o Chrome. Puedes añadirlo a la pantalla de inicio para abrirlo como una app, y luego funciona sin conexión (salvo el servidor de respaldo).'],
+      ['¿Por qué dividir mi vídeo en varias partes?', 'Cada estado tiene una duración máxima y un archivo enviado no puede superar 16 MB. Con partes más cortas, cada segundo de vídeo tiene más tasa de bits, así que la imagen es más nítida.'],
+    ],
+    faqLink: 'Todas las preguntas (en inglés)',
+    faqMore: '¿Otra pregunta?',
+    faqWrite: 'Escríbenos',
+    statsTitle: 'WhatMedia en cifras',
+    stats: [['files', 'archivos preparados'], ['videos', 'vídeos'], ['parts', 'partes creadas']],
+    statsNote: 'Contados de forma anónima, sin cookies ni identificadores',
+    finalTitle: 'Tu próximo estado merece más.',
+    finalText: 'Gratis, sin registro, en Safari y Chrome. Añádelo a tu pantalla de inicio en dos toques.',
+    finalAlt: 'Pantalla de inicio de WhatMedia en un teléfono.',
+  },
 }[lang];
+
+/** Feature cards and FAQ: from the content files in French and English, translated here otherwise */
+const services = features.map((f, i) => {
+  const own = 'services' in c ? c.services?.[i] : undefined;
+  return { icon: f.icon, href: featurePath(f, pl), title: own ? own[0] : f[pl].title, summary: own ? own[1] : f[pl].summary };
+});
+const faqItems = 'faq' in c && c.faq ? c.faq.map(([q, a]) => ({ q, a })) : faq[pl].slice(0, 5);
 
 const app = {
   '@type': 'WebApplication',
@@ -146,7 +306,7 @@ const app = {
 const kicker = 'text-[13px] font-semibold uppercase tracking-[0.14em] text-wm-signal-text';
 ---
 
-<BaseLayout lang={lang} title={c.title} description={c.description} alternates={routes.home} jsonLd={[app]} fullTitle>
+<BaseLayout lang={lang} title={c.title} description={c.description} alternates={homes} jsonLd={[app]} fullTitle>
   <!-- Hero -->
   <section class="relative overflow-hidden pt-10 sm:pt-16 md:pt-20">
     <div class="mx-auto max-w-6xl px-5 sm:px-8 text-center">
@@ -212,13 +372,10 @@ const kicker = 'text-[13px] font-semibold uppercase tracking-[0.14em] text-wm-si
   <!-- Anonymous usage figures: hidden until the public threshold is reached (see /stats.js) -->
   <section data-stats-band hidden class="pt-10" aria-labelledby="stats-title">
     <div class="mx-auto max-w-5xl px-5 sm:px-8">
-      <h2 id="stats-title" class="sr-only">{lang === 'fr' ? 'WhatMedia en chiffres' : 'WhatMedia in numbers'}</h2>
+      <h2 id="stats-title" class="sr-only">{c.statsTitle}</h2>
       <dl class="grid grid-cols-3 divide-x divide-wm-border rounded-[1.75rem] border border-wm-border bg-wm-surface">
         {
-          (lang === 'fr'
-            ? [['files', 'fichiers préparés'], ['videos', 'vidéos'], ['parts', 'parties créées']]
-            : [['files', 'files prepared'], ['videos', 'videos'], ['parts', 'parts created']]
-          ).map(([key, label]) => (
+          c.stats.map(([key, label]) => (
             <div class="p-4 text-center sm:p-6">
               <dd class="text-2xl font-semibold tracking-tight tabular-nums sm:text-4xl" data-stat={key}>-</dd>
               <dt class="mt-1 text-xs text-wm-muted sm:text-sm">{label}</dt>
@@ -227,8 +384,8 @@ const kicker = 'text-[13px] font-semibold uppercase tracking-[0.14em] text-wm-si
         }
       </dl>
       <p class="mt-3 text-center text-xs text-wm-muted">
-        <a href={routes.statistics[lang]} class="underline underline-offset-4 hover:text-wm-ink">
-          {lang === 'fr' ? 'Comptés de façon anonyme, sans cookie ni identifiant' : 'Counted anonymously, with no cookie or identifier'}
+        <a href={routes.statistics[pl]} class="underline underline-offset-4 hover:text-wm-ink">
+          {c.statsNote}
         </a>
       </p>
     </div>
@@ -243,7 +400,7 @@ const kicker = 'text-[13px] font-semibold uppercase tracking-[0.14em] text-wm-si
       </div>
       <ul class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {
-          features.map((f, i) => (
+          services.map((f, i) => (
             <li class="reveal group relative flex flex-col rounded-[1.75rem] border border-wm-border bg-wm-surface p-7 transition-shadow hover:shadow-[0_20px_50px_-30px_rgba(11,15,26,0.45)] sm:p-8">
               <div class="flex items-center justify-between">
                 <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-wm-signal-light text-wm-signal-text">
@@ -251,11 +408,11 @@ const kicker = 'text-[13px] font-semibold uppercase tracking-[0.14em] text-wm-si
                 </span>
                 <span class="text-4xl font-semibold tracking-tight text-wm-border" aria-hidden="true">0{i + 1}</span>
               </div>
-              <h3 class="mt-6 text-xl font-semibold">{f[lang].title}</h3>
-              <p class="mt-2 flex-1 text-[15px] leading-relaxed text-wm-muted">{f[lang].summary}</p>
-              <a href={featurePath(f, lang)} class="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-wm-ink after:absolute after:inset-0 after:content-['']">
+              <h3 class="mt-6 text-xl font-semibold">{f.title}</h3>
+              <p class="mt-2 flex-1 text-[15px] leading-relaxed text-wm-muted">{f.summary}</p>
+              <a href={f.href} class="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-wm-ink after:absolute after:inset-0 after:content-['']">
                 {c.more}
-                <span class="sr-only">: {f[lang].title}</span>
+                <span class="sr-only">: {f.title}</span>
                 <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
             </li>
@@ -338,7 +495,7 @@ const kicker = 'text-[13px] font-semibold uppercase tracking-[0.14em] text-wm-si
           ))
         }
       </ul>
-      <a href={routes.privacy[lang]} class="mt-8 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+      <a href={routes.privacy[pl]} class="mt-8 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
         {c.privacyLink}
       </a>
     </div>
@@ -353,7 +510,7 @@ const kicker = 'text-[13px] font-semibold uppercase tracking-[0.14em] text-wm-si
       </div>
       <div class="mt-10 divide-y divide-wm-border border-y border-wm-border">
         {
-          faq[lang].slice(0, 5).map((item) => (
+          faqItems.map((item) => (
             <details class="group py-2 [&_summary::-webkit-details-marker]:hidden">
               <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 text-[17px] font-semibold">
                 {item.q}
@@ -365,7 +522,7 @@ const kicker = 'text-[13px] font-semibold uppercase tracking-[0.14em] text-wm-si
         }
       </div>
       <p class="mt-8 text-center text-[15px] text-wm-muted">
-        <a href={routes.faq[lang]} class="font-semibold text-wm-ink underline underline-offset-4">{c.faqLink}</a>
+        <a href={routes.faq[pl]} class="font-semibold text-wm-ink underline underline-offset-4">{c.faqLink}</a>
         <span aria-hidden="true"> · </span>
         {c.faqMore} <a href={`mailto:${CONTACT_EMAIL}`} class="font-semibold text-wm-ink underline underline-offset-4">{c.faqWrite}</a>
       </p>

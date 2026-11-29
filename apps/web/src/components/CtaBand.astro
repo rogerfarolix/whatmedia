@@ -1,15 +1,17 @@
 ---
 import Icon from './Icon.astro';
-import type { Lang } from '../i18n/site';
+import type { SiteLang } from '../i18n/site';
 
 interface Props {
-  lang: Lang;
+  lang: SiteLang;
   title?: string;
 }
 const { lang, title } = Astro.props;
 const text = {
   fr: { title: 'Essaie avec ton prochain statut', cta: 'Ouvrir WhatMedia', note: 'Gratuit, sans compte, dans Safari ou Chrome.' },
   en: { title: 'Try it with your next status', cta: 'Open WhatMedia', note: 'Free, no account, in Safari or Chrome.' },
+  pt: { title: 'Experimente no seu próximo status', cta: 'Abrir o WhatMedia', note: 'Grátis, sem conta, no Safari ou no Chrome.' },
+  es: { title: 'Pruébalo con tu próximo estado', cta: 'Abrir WhatMedia', note: 'Gratis, sin cuenta, en Safari o Chrome.' },
 }[lang];
 ---
 

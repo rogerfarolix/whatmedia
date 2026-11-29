@@ -4,6 +4,16 @@
  * XML sitemap are all derived from this table, so a page can never be missing from one of them.
  */
 export type Lang = 'fr' | 'en';
+/** Languages with at least a home page. Portuguese and Spanish have the home page only; their
+ * links lead to the English pages. */
+export type SiteLang = Lang | 'pt' | 'es';
+export const SITE_LANGS: SiteLang[] = ['fr', 'en', 'pt', 'es'];
+export const LANG_NAMES: Record<SiteLang, string> = { fr: 'Français', en: 'English', pt: 'Português', es: 'Español' };
+export const OG_LOCALES: Record<SiteLang, string> = { fr: 'fr_FR', en: 'en_US', pt: 'pt_BR', es: 'es_ES' };
+/** Language of the full pages a SiteLang links to */
+export const pageLang = (lang: SiteLang): Lang => (lang === 'fr' ? 'fr' : 'en');
+/** Home page of each language */
+export const homes: Record<SiteLang, string> = { fr: '/', en: '/en/', pt: '/pt/', es: '/es/' };
 
 export const SITE_URL = 'https://whatmedia.nealix.org';
 export const REPO_URL = 'https://github.com/rogerfarolix/whatmedia';
@@ -26,7 +36,7 @@ export const routes = {
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteKey = keyof typeof routes;
-export type Alternates = Record<Lang, string>;
+export type Alternates = Record<Lang, string> & Partial<Record<'pt' | 'es', string>>;
 
 export const absolute = (path: string) => new URL(path, SITE_URL).href;
 
@@ -36,7 +46,7 @@ export const ui = {
     navLabel: 'Navigation principale',
     menuOpen: 'Ouvrir le menu',
     openApp: 'Ouvrir l’app',
-    switchTo: 'English version',
+    switchTo: 'Langue',
     newTab: '(nouvel onglet)',
     breadcrumbHome: 'Accueil',
     nav: {
@@ -63,6 +73,7 @@ export const ui = {
       disclaimer:
         'WhatMedia est un projet indépendant. Il n’est ni affilié, ni sponsorisé, ni validé par WhatsApp LLC ou Meta Platforms, Inc. WhatsApp est une marque de Meta Platforms, Inc.',
       credit: 'Un projet Nealix, conçu par Roger Gnanih. Licence MIT.',
+      otherPages: '',
     },
   },
   en: {
@@ -70,7 +81,7 @@ export const ui = {
     navLabel: 'Main navigation',
     menuOpen: 'Open menu',
     openApp: 'Open the app',
-    switchTo: 'Version française',
+    switchTo: 'Language',
     newTab: '(new tab)',
     breadcrumbHome: 'Home',
     nav: {
@@ -97,6 +108,77 @@ export const ui = {
       disclaimer:
         'WhatMedia is an independent project. It is not affiliated with, sponsored or endorsed by WhatsApp LLC or Meta Platforms, Inc. WhatsApp is a trademark of Meta Platforms, Inc.',
       credit: 'A Nealix project, built by Roger Gnanih. MIT License.',
+      otherPages: '',
+    },
+  },
+  pt: {
+    skip: 'Ir para o conteúdo',
+    navLabel: 'Navegação principal',
+    menuOpen: 'Abrir o menu',
+    openApp: 'Abrir o app',
+    switchTo: 'Idioma',
+    newTab: '(nova aba)',
+    breadcrumbHome: 'Início',
+    nav: {
+      features: 'Recursos',
+      howItWorks: 'Como funciona',
+      tutorial: 'Tutorial',
+      guides: 'Guias',
+      faq: 'Perguntas',
+      about: 'Sobre',
+      contact: 'Contato',
+    },
+    footer: {
+      tagline:
+        'Ferramenta gratuita e de código aberto que prepara seus vídeos e fotos para o status do WhatsApp, direto no seu celular.',
+      product: 'Produto',
+      project: 'Projeto',
+      legalCol: 'Informações legais',
+      measurements: 'Medições',
+      statistics: 'Estatísticas',
+      privacy: 'Privacidade',
+      legal: 'Aviso legal',
+      terms: 'Termos de uso',
+      source: 'Código-fonte',
+      disclaimer:
+        'WhatMedia é um projeto independente. Não é afiliado, patrocinado nem aprovado pelo WhatsApp LLC ou pela Meta Platforms, Inc. WhatsApp é uma marca da Meta Platforms, Inc.',
+      credit: 'Um projeto Nealix, criado por Roger Gnanih. Licença MIT.',
+      otherPages: 'As outras páginas do site estão em inglês. O app está em português.',
+    },
+  },
+  es: {
+    skip: 'Ir al contenido',
+    navLabel: 'Navegación principal',
+    menuOpen: 'Abrir el menú',
+    openApp: 'Abrir la app',
+    switchTo: 'Idioma',
+    newTab: '(nueva pestaña)',
+    breadcrumbHome: 'Inicio',
+    nav: {
+      features: 'Funciones',
+      howItWorks: 'Cómo funciona',
+      tutorial: 'Tutorial',
+      guides: 'Guías',
+      faq: 'Preguntas',
+      about: 'Acerca de',
+      contact: 'Contacto',
+    },
+    footer: {
+      tagline:
+        'Herramienta gratuita y de código abierto que prepara tus vídeos y fotos para los estados de WhatsApp, directamente en tu teléfono.',
+      product: 'Producto',
+      project: 'Proyecto',
+      legalCol: 'Información legal',
+      measurements: 'Mediciones',
+      statistics: 'Estadísticas',
+      privacy: 'Privacidad',
+      legal: 'Aviso legal',
+      terms: 'Condiciones de uso',
+      source: 'Código fuente',
+      disclaimer:
+        'WhatMedia es un proyecto independiente. No está afiliado, patrocinado ni aprobado por WhatsApp LLC ni Meta Platforms, Inc. WhatsApp es una marca de Meta Platforms, Inc.',
+      credit: 'Un proyecto de Nealix, creado por Roger Gnanih. Licencia MIT.',
+      otherPages: 'Las demás páginas del sitio están en inglés. La app está en español.',
     },
   },
 } as const;

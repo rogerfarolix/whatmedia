@@ -3,7 +3,7 @@
 // [data-stats-since], [data-stats-pending], [data-stats-months] (a <tbody>).
 (function () {
   var root = document.documentElement;
-  var lang = root.lang === 'en' ? 'en-US' : 'fr-FR';
+  var lang = { en: 'en-US', pt: 'pt-BR', es: 'es-ES' }[root.lang] || 'fr-FR';
   var fmt = function (n) {
     return Number(n).toLocaleString(lang);
   };

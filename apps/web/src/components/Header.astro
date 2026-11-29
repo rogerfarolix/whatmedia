@@ -1,31 +1,33 @@
 ---
 import Logo from './Logo.astro';
-import { routes, ui, type Alternates, type Lang } from '../i18n/site';
+import { routes, ui, homes, pageLang, SITE_LANGS, LANG_NAMES, type Alternates, type SiteLang } from '../i18n/site';
 
 interface Props {
-  lang: Lang;
+  lang: SiteLang;
   alternates: Alternates;
 }
 
 const { lang, alternates } = Astro.props;
 const t = ui[lang];
-const other: Lang = lang === 'fr' ? 'en' : 'fr';
+const pl = pageLang(lang);
+/** Same page in each language; Portuguese and Spanish fall back to their home page */
+const languages = SITE_LANGS.filter((l) => l !== lang).map((l) => ({ code: l, name: LANG_NAMES[l], href: alternates[l] ?? homes[l] }));
 
 const links = [
-  { href: routes.features[lang], label: t.nav.features },
-  { href: routes.tutorial[lang], label: t.nav.tutorial },
-  { href: routes.guides[lang], label: t.nav.guides },
-  { href: routes.faq[lang], label: t.nav.faq },
-  { href: routes.about[lang], label: t.nav.about },
-  { href: routes.contact[lang], label: t.nav.contact },
+  { href: routes.features[pl], label: t.nav.features },
+  { href: routes.tutorial[pl], label: t.nav.tutorial },
+  { href: routes.guides[pl], label: t.nav.guides },
+  { href: routes.faq[pl], label: t.nav.faq },
+  { href: routes.about[pl], label: t.nav.about },
+  { href: routes.contact[pl], label: t.nav.contact },
 ];
 const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const isCurrent = (href: string) => current === href || (href !== routes.home[lang] && current.startsWith(href));
+const isCurrent = (href: string) => current === href || (href !== homes[lang] && current.startsWith(href));
 ---
 
 <header class="sticky top-0 z-40 w-full border-b border-wm-border/70 bg-wm-paper/85 backdrop-blur-xl">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
-    <a href={routes.home[lang]} class="flex items-center gap-2.5 rounded-lg py-1" aria-label="WhatMedia">
+    <a href={homes[lang]} class="flex items-center gap-2.5 rounded-lg py-1" aria-label="WhatMedia">
       <Logo class="h-9 w-9" />
       <span class="text-[19px] font-semibold tracking-tight text-wm-ink">WhatMedia</span>
     </a>
@@ -45,15 +47,26 @@ const isCurrent = (href: string) => current === href || (href !== routes.home[la
     </nav>
 
     <div class="flex items-center gap-2">
-      <a
-        href={alternates[other]}
-        hreflang={other}
-        lang={other}
-        aria-label={t.switchTo}
-        class="hidden sm:inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-wm-border px-3 text-xs font-semibold uppercase text-wm-ink hover:border-wm-ink"
-      >
-        {other}
-      </a>
+      <details class="relative hidden sm:block">
+        <summary
+          class="flex h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-1 rounded-full border border-wm-border px-3 text-xs font-semibold uppercase text-wm-ink hover:border-wm-ink [&::-webkit-details-marker]:hidden"
+          aria-label={`${t.switchTo}: ${LANG_NAMES[lang]}`}
+        >
+          {lang}
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2.5" d="M6 9l6 6 6-6"></path></svg>
+        </summary>
+        <ul class="absolute right-0 mt-2 w-44 rounded-2xl border border-wm-border bg-wm-surface p-2 shadow-[0_24px_60px_-20px_rgba(11,15,26,0.35)]">
+          {
+            languages.map((l) => (
+              <li>
+                <a href={l.href} hreflang={l.code} lang={l.code} class="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-wm-ink hover:bg-wm-paper">
+                  {l.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
       <a
         href="/app/"
         class="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full bg-wm-ink px-4 sm:px-5 text-sm font-semibold text-wm-paper hover:opacity-90"
@@ -87,16 +100,15 @@ const isCurrent = (href: string) => current === href || (href !== routes.home[la
                 </li>
               ))
             }
-            <li class="sm:hidden">
-              <a
-                href={alternates[other]}
-                hreflang={other}
-                lang={other}
-                class="flex min-h-11 items-center rounded-lg px-3 text-base font-medium text-wm-ink hover:bg-wm-paper"
-              >
-                {t.switchTo}
-              </a>
-            </li>
+            {
+              languages.map((l) => (
+                <li class="sm:hidden">
+                  <a href={l.href} hreflang={l.code} lang={l.code} class="flex min-h-11 items-center rounded-lg px-3 text-base font-medium text-wm-ink hover:bg-wm-paper">
+                    {l.name}
+                  </a>
+                </li>
+              ))
+            }
             <li class="mt-2">
               <a
                 href="/app/"
