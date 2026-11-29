@@ -15,6 +15,8 @@ export const routes = {
   howItWorks: { fr: '/comment-ca-marche/', en: '/en/how-it-works/' },
   measurements: { fr: '/mesures/', en: '/en/measurements/' },
   statistics: { fr: '/statistiques/', en: '/en/statistics/' },
+  tutorial: { fr: '/tutoriel/', en: '/en/tutorial/' },
+  guides: { fr: '/guides/', en: '/en/guides/' },
   faq: { fr: '/faq/', en: '/en/faq/' },
   about: { fr: '/a-propos/', en: '/en/about/' },
   contact: { fr: '/contact/', en: '/en/contact/' },
@@ -40,6 +42,8 @@ export const ui = {
     nav: {
       features: 'Fonctionnalités',
       howItWorks: 'Comment ça marche',
+      tutorial: 'Tutoriel',
+      guides: 'Guides',
       faq: 'FAQ',
       about: 'À propos',
       contact: 'Contact',
@@ -72,6 +76,8 @@ export const ui = {
     nav: {
       features: 'Features',
       howItWorks: 'How it works',
+      tutorial: 'Tutorial',
+      guides: 'Guides',
       faq: 'FAQ',
       about: 'About',
       contact: 'Contact',

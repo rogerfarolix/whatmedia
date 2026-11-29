@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { routes, ui, absolute, type Lang } from '../i18n/site';
+import { guides, guidePath } from '../content/guides';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const title = fr ? 'Guides' : 'Guides';
+const description = fr
+  ? 'Guides pratiques pour des statuts WhatsApp nets : vidéos floues, vidéos longues, couleurs HDR délavées des iPhone.'
+  : 'Practical guides for sharp WhatsApp statuses: blurry videos, long videos, washed-out iPhone HDR colours.';
+const list = {
+  '@type': 'ItemList',
+  itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g[lang].title, url: absolute(guidePath(g, lang)) })),
+};
+---
+
+<BaseLayout lang={lang} title={fr ? 'Guides pour des statuts WhatsApp nets' : 'Guides for sharp WhatsApp statuses'} description={description} alternates={routes.guides} jsonLd={[list]} breadcrumbs={[{ name: ui[lang].nav.guides, path: routes.guides[lang] }]}>
+  <PageHero title={title} lead={fr ? 'Des réponses simples aux problèmes les plus fréquents.' : 'Simple answers to the most common problems.'} />
+  <section class="mx-auto max-w-4xl px-5 pb-14 sm:px-8">
+    <ul class="grid grid-cols-1 gap-4">
+      {
+        guides.map((g) => (
+          <li class="group relative rounded-3xl border border-wm-border bg-wm-surface p-6 sm:p-7">
+            <h2 class="text-xl font-semibold sm:text-2xl">
+              <a href={guidePath(g, lang)} class="after:absolute after:inset-0 after:content-['']">{g[lang].title}</a>
+            </h2>
+            <p class="mt-2 text-[15px] leading-relaxed text-wm-muted">{g[lang].description}</p>
+            <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-wm-ink">
+              {fr ? 'Lire le guide' : 'Read the guide'}
+              <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <CtaBand lang={lang} />
+</BaseLayout>

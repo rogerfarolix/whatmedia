@@ -35,28 +35,13 @@ But : savoir ce que WhatsApp fait **réellement** et calibrer les presets.
 1. Pour chaque clip du corpus et chaque variante (A = fichier brut, B = chaque preset WhatMedia) :
 2. Publier en statut depuis un iPhone de test (compte dédié), réglage « Qualité de chargement : HD » activé et désactivé.
 3. Récupérer le fichier tel que diffusé : depuis un second compte de test qui voit le statut (enregistrement du média reçu), ou via WhatsApp Web (fichier média reçu). Documenter la méthode exacte utilisée dans le rapport.
-4. Calculer avec ffmpeg (`libvmaf`) contre l'**original** :
-```bash
-ffmpeg -i received.mp4 -i original_sdr_ref.mp4 \
-  -lavfi "[0:v]scale=1080:1920:flags=bicubic,setpts=PTS-STARTPTS[d];[1:v]scale=1080:1920:flags=bicubic,setpts=PTS-STARTPTS[r];[d][r]libvmaf=model=version=vmaf_v0.6.1:log_fmt=json:log_path=vmaf.json:n_threads=4" -f null -
-```
-   + SSIM, résolution reçue, débit reçu, i/s reçu.
-5. Pour les sources HDR, la référence est une version SDR de l'original produite par la chaîne de référence serveur (`03 §5`).
-6. Agréger dans `packages/config/measurements.json` :
-```json
-{
-  "campaign": "2026-11",
-  "whatsappVersion": { "ios": "x.y.z" },
-  "results": [
-    { "clip": "iphone-hdr-4k60-hevc", "variant": "raw", "uploadHd": true, "vmaf": 0, "ssim": 0, "receivedRes": "720x1280", "receivedKbps": 0 },
-    { "clip": "iphone-hdr-4k60-hevc", "variant": "status-hd", "uploadHd": true, "vmaf": 0, "ssim": 0, "receivedRes": "", "receivedKbps": 0 }
-  ]
-}
-```
+4. Ranger les fichiers par clip (`original.*`, `direct.mp4`, `whatmedia.mp4`) et lancer `node tools/quality/roundtrip.mjs <dossier> --whatsapp "<version>"`. Le pas à pas détaillé est dans `tools/quality/README.md`.
+5. Le script compare chaque fichier reçu à l'original (taille d'affichage de l'original, 30 i/s, durée commune) avec `libvmaf`, SSIM et PSNR. Les sources HDR sont d'abord converties en SDR BT.709 (courbe Hable), comme la chaîne serveur (`03 §5`).
+6. Après relecture, `--write` remplace `packages/config/src/measurements.json` (schéma `measurementsSchema`, `status: "published"`, `method: "whatsapp-roundtrip"`).
 7. Décision : un preset n'est conservé que s'il améliore le VMAF médian **et** n'est jamais pire de plus de 2 points sur un clip. On cherche aussi le « point fixe » : le format que WhatsApp ne réencode plus (débit reçu ≈ débit envoyé).
 8. Rejouer la campagne à chaque mise à jour majeure de WhatsApp (tâche mensuelle dans la roadmap) ; la page `/mesures` affiche la date.
 
-> Les scores du tableau d'exemple ci-dessus sont des zéros volontaires : **aucun chiffre n'est publié avant d'être mesuré.**
+> **Aucun chiffre n'est publié avant d'être mesuré.** `tools/quality/measure.mjs` n'est qu'une simulation locale et n'écrit jamais dans la configuration.
 
 ## 4. Checklist appareil réel (avant chaque release)
 

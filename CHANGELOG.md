@@ -4,6 +4,21 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : 
 
 ## [Unreleased]
 
+### Édition et partage
+- **Couper la vidéo** : poignées Début et Fin pour ne garder qu'un passage, avec aperçu et durée gardée.
+- **Recadrage 9:16 au choix** : le cadre orange se fait glisser sur l'aperçu (ou réglage Gauche, Centre, Droite) ; la partie choisie est gardée, en local comme sur le serveur de secours.
+- **Partager depuis la galerie (Android)** : WhatMedia apparaît dans la feuille de partage une fois installée ; les fichiers partagés s'ouvrent directement dans l'app.
+- **Qualité** : débit visé jusqu'à 8 Mbit/s pour les parties courtes (Statut HD, Discussion HD), 3,5 Mbit/s en Statut léger, photos en qualité JPEG 92 %. La taille reste toujours sous 16 Mo.
+- **Langues** : l'app est aussi en portugais et en espagnol (sélecteur de langue dans l'en-tête).
+
+### Site
+- **Guides** : trois guides FR/EN (statuts flous, vidéos longues, vidéos d'iPhone délavées) avec données structurées Article, ajoutés au menu et au sitemap.
+- **Tutoriel** : page « Utiliser WhatMedia en 4 étapes » avec captures et données HowTo ; emplacement prévu pour la vidéo, hébergée sur le site (`apps/web/src/content/tutorial.ts`).
+- Nouvelle capture de l'écran d'analyse, avec l'éditeur.
+
+### Mesures
+- `tools/quality/roundtrip.mjs` calcule VMAF, SSIM et PSNR à partir de vrais allers-retours par WhatsApp et produit un `measurements.json` conforme au schéma. Protocole pas à pas dans `tools/quality/README.md`.
+
 ### Reprise après mise en arrière-plan
 - Quand on quittait l'app pendant une optimisation sur iPhone, iOS pouvait tuer le Web Worker : l'écran restait bloqué et « Annuler » ne répondait plus, jusqu'à fermer l'app. « Annuler » s'arrête maintenant toujours tout de suite (les parties déjà terminées sont gardées). Au retour dans l'app, un worker qui ne répond plus est détecté en moins de 10 s, remplacé, et le traitement redémarre automatiquement (nouveau worker, puis fil principal en dernier recours).
 

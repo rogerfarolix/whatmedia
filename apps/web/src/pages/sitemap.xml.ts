@@ -1,17 +1,19 @@
 import type { APIRoute } from 'astro';
 import { routes, absolute, type Alternates } from '../i18n/site';
 import { features, featurePath } from '../content/features';
+import { guides, guidePath } from '../content/guides';
 
 /**
  * XML sitemap generated from the route table, so every page (and only real pages) is listed,
  * with its FR/EN alternates. /app/ is the tool itself and is listed once.
  */
-const PRIORITY: Record<string, number> = { home: 1, features: 0.9, howItWorks: 0.8, faq: 0.8 };
+const PRIORITY: Record<string, number> = { home: 1, features: 0.9, howItWorks: 0.8, faq: 0.8, tutorial: 0.8, guides: 0.7 };
 
 export const GET: APIRoute = () => {
   const entries: { alt: Alternates; priority: number }[] = [
     ...Object.entries(routes).map(([key, alt]) => ({ alt, priority: PRIORITY[key] ?? 0.5 })),
     ...features.map((f) => ({ alt: { fr: featurePath(f, 'fr'), en: featurePath(f, 'en') }, priority: 0.8 })),
+    ...guides.map((g) => ({ alt: { fr: guidePath(g, 'fr'), en: guidePath(g, 'en') }, priority: 0.7 })),
   ];
 
   const urls = entries.flatMap(({ alt, priority }) =>

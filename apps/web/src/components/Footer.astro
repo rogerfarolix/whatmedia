@@ -17,6 +17,8 @@ const columns = [
     links: [
       ...features.map((x) => ({ href: featurePath(x, lang), label: x[lang].title })),
       { href: routes.howItWorks[lang], label: t.nav.howItWorks },
+      { href: routes.tutorial[lang], label: t.nav.tutorial },
+      { href: routes.guides[lang], label: t.nav.guides },
       { href: routes.measurements[lang], label: f.measurements },
       { href: routes.statistics[lang], label: f.statistics },
     ],

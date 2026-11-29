@@ -31,9 +31,11 @@ Une vidéo nette dans ta galerie arrive souvent floue, délavée ou coupée dans
 - **Vérification de la taille** après encodage, avec un nouvel essai plus léger si une partie dépasse.
 - **Couleurs HDR** des iPhone (HLG, PQ, Dolby Vision) converties en SDR BT.709.
 - **Photos** redimensionnées sans déformation, métadonnées (dont le GPS) supprimées, JPEG sRGB.
+- **Couper et recadrer** : garder seulement un passage, choisir la partie de l’image gardée en 9:16.
+- **Partage depuis la galerie** sur Android, une fois l’app installée.
 - **Sélection multiple** : jusqu’à 20 photos et vidéos traitées automatiquement, puis « Tout partager ».
 - **Serveur de secours** facultatif, uniquement avec ton accord, fichier supprimé sous 15 minutes.
-- Gratuit, sans compte, sans traceur, installable, utilisable hors ligne, en français et en anglais.
+- Gratuit, sans compte, sans traceur, installable, utilisable hors ligne, en français, anglais, portugais et espagnol.
 - [Statistiques publiques](https://whatmedia.nealix.org/statistiques/) : un compteur anonyme de fichiers préparés (type et nombre de parties seulement, désactivable), jamais de personnes.
 
 > WhatMedia ne désactive pas la compression de WhatsApp : personne ne le peut. Il prépare le meilleur fichier de départ possible. Aucune mesure de qualité n’est publiée tant qu’elle n’a pas été faite sur de vrais statuts WhatsApp ([protocole](docs/08-TESTS-QUALITE.md)).
