@@ -55,6 +55,8 @@ const howTo = {
           contentUrl: absolute(tutorialVideo.src),
           thumbnailUrl: absolute(tutorialVideo.poster),
           uploadDate: tutorialVideo.uploaded,
+          duration: tutorialVideo.durationIso,
+          inLanguage: tutorialVideo.lang,
         },
       }
     : {}),
@@ -80,8 +82,10 @@ const howTo = {
           class="h-auto w-full rounded-3xl border border-wm-border bg-black"
         >
           <source src={tutorialVideo.src} type="video/mp4" />
+          <a href={tutorialVideo.src}>{fr ? 'Télécharger la vidéo' : 'Download the video'}</a>
           {tutorialVideo.captions && <track kind="captions" src={tutorialVideo.captions[lang]} srclang={lang} label={fr ? 'Français' : 'English'} default />}
         </video>
+        {tutorialVideo.lang !== lang && <p class="mt-3 text-center text-sm text-wm-muted">{fr ? 'Vidéo en anglais.' : 'Video in French. The steps below are in English.'}</p>}
       </section>
     )
   }

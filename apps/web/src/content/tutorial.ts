@@ -10,7 +10,18 @@ export interface TutorialVideo {
   width: number;
   height: number;
   uploaded: string;
+  /** Spoken language of the video */
+  lang: 'fr' | 'en';
+  durationIso: string;
   captions?: { fr: string; en: string };
 }
 
-export const tutorialVideo: TutorialVideo | null = null;
+export const tutorialVideo: TutorialVideo | null = {
+  src: '/video/tutoriel-whatmedia.mp4',
+  poster: '/video/tutoriel-whatmedia.webp',
+  width: 576,
+  height: 1024,
+  uploaded: '2026-11-12',
+  lang: 'fr',
+  durationIso: 'PT1M27S',
+};

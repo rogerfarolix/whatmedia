@@ -13,7 +13,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versions : 
 
 ### Site
 - **Guides** : trois guides FR/EN (statuts flous, vidéos longues, vidéos d'iPhone délavées) avec données structurées Article, ajoutés au menu et au sitemap.
-- **Tutoriel** : page « Utiliser WhatMedia en 4 étapes » avec captures et données HowTo ; emplacement prévu pour la vidéo, hébergée sur le site (`apps/web/src/content/tutorial.ts`).
+- **Tutoriel** : page « Utiliser WhatMedia en 4 étapes » avec captures et données HowTo ; vidéo de présentation hébergée sur le site (aucun lecteur ni requête TikTok), avec données VideoObject.
 - Nouvelle capture de l'écran d'analyse, avec l'éditeur.
 - **Accueil en portugais (`/pt/`) et en espagnol (`/es/`)**, avec captures de l'app dans ces langues, hreflang et sitemap. Menu de langues (FR, EN, PT, ES) dans l'en-tête ; les autres pages restent en français et en anglais.
 
